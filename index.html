@@ -5,56 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ABC ❤️ XYZ</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
 <style>
+
 body{
     margin:0;
     height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    background:linear-gradient(135deg,#ffe6eb,#ffccd5);
+    font-family:'Poppins', sans-serif;
     overflow:hidden;
 }
 
-.card{
-    width:90%;
-    max-width:350px;
-    background:white;
-    border-radius:25px;
-    padding:30px;
+.container{
     text-align:center;
-    box-shadow:0 20px 40px rgba(0,0,0,0.2);
     position:relative;
 }
 
-h1{
+.envelope{
+    width:220px;
+    height:140px;
+    background:#ff8fa3;
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    transition:0.5s;
+}
+
+.flap{
+    width:0;
+    height:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-bottom:70px solid #ff4d6d;
+    position:absolute;
+    top:-70px;
+    left:0;
+    transition:0.5s;
+}
+
+.letter{
+    width:300px;
+    max-height:400px;
+    background:white;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    overflow-y:auto;
+    transition:0.6s;
+}
+
+.letter h1{
+    font-family:'Great Vibes', cursive;
+    font-size:40px;
     color:#ff4d6d;
-    margin-bottom:10px;
 }
 
-p{
+.letter p{
+    font-size:14px;
     color:#555;
-    font-size:16px;
-}
-
-.heart{
-    font-size:50px;
-    animation:beat 1s infinite;
-}
-
-@keyframes beat{
-    0%{transform:scale(1);}
-    50%{transform:scale(1.2);}
-    100%{transform:scale(1);}
+    text-align:left;
+    line-height:1.6;
 }
 
 button{
-    margin-top:20px;
-    padding:12px 25px;
+    padding:10px 20px;
     border:none;
-    border-radius:30px;
-    font-size:16px;
+    border-radius:25px;
+    margin:10px;
+    font-size:14px;
     cursor:pointer;
 }
 
@@ -65,51 +92,85 @@ button{
 
 #no{
     background:#eee;
-    margin-left:10px;
 }
 
-#message{
-    margin-top:15px;
-    color:#ff4d6d;
-    font-weight:bold;
+.flowers{
+    position:absolute;
+    font-size:25px;
+    animation:float 5s infinite linear;
 }
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <div class="heart">❤️</div>
-    <h1>XYZ</h1>
-    <p>
-    From the day you entered my life, everything changed.  
-    You are my happiness, my peace, my favorite notification,  
-    and the best thing that ever happened to me.
-    </p>
+<div class="container">
 
-    <h3>Will you be my Valentine? 💖</h3>
+    <div class="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+    </div>
 
-    <button id="yes" onclick="yesClick()">YES</button>
-    <button id="no" onclick="noClick()">NO</button>
+    <p>Tap the envelope 💌</p>
 
-    <div id="message"></div>
+    <div class="letter" id="letterBox">
+        <h1>My Dearest XYZ,</h1>
+        <p>
+        From the moment you entered my life, everything changed.  
+        You didn’t just become a part of my world…  
+        you became my whole world.  
+
+        Your smile is my favorite sunrise.  
+        Your voice is my comfort.  
+        Your presence feels like home.  
+
+        In this life full of chaos, you are my peace.  
+        In this world full of noise, you are my melody.  
+
+        I don’t just love you for who you are…  
+        I love you for how you make me feel — safe, valued, and complete.  
+
+        If I had to choose again in every lifetime,  
+        I would still choose you.  
+
+        Today, I don’t just ask you to be my Valentine…  
+        I ask you to be my forever. 💖
+        </p>
+
+        <h3>Will you be mine? 💍</h3>
+
+        <button id="yes" onclick="yesClick()">YES ❤️</button>
+        <button id="no" onclick="noClick()">NO 😢</button>
+
+        <div id="msg"></div>
+    </div>
+
 </div>
 
 <script>
-let noCount=0;
 
+function openLetter(){
+    document.querySelector(".letter").style.transform="translate(-50%,-50%) scale(1)";
+}
+
+let noCount=0;
 function noClick(){
     noCount++;
-    let msg=document.getElementById("message");
+    let msg=document.getElementById("msg");
 
     if(noCount==1){
         msg.innerHTML="Are you sure? 🥺";
     }
     else if(noCount==2){
-        msg.innerHTML="Think once more... I really love you ❤️";
+        msg.innerHTML="Think once more… I truly love you ❤️";
     }
     else if(noCount==3){
-        msg.innerHTML="Okay fine… I’ll give you all my chocolates 🍫";
+        msg.innerHTML="I promise to protect your smile forever 🌸";
     }
     else{
         msg.innerHTML="You don’t really mean NO… right? 🥹";
@@ -119,15 +180,24 @@ function noClick(){
 
 function yesClick(){
     document.body.innerHTML=`
-    <div style="height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffdde1,#ee9ca7);font-family:'Segoe UI';text-align:center;">
-        <div>
-            <h1 style="color:white;font-size:40px;">She Said YES ❤️</h1>
-            <h2 style="color:white;">ABC + XYZ Forever 💍</h2>
-            <p style="color:white;">I promise to love you every single day.</p>
-        </div>
+    <div style="height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffccd5,#ff8fa3);flex-direction:column;font-family:'Poppins';">
+        <h1 style="font-family:'Great Vibes';font-size:50px;color:white;">She Said YES 💖</h1>
+        <h2 style="color:white;">ABC + XYZ Forever 💍</h2>
+        <p style="color:white;">Our love story begins now… ✨</p>
     </div>
     `;
 }
+
+/* floating flowers */
+setInterval(()=>{
+    let flower=document.createElement("div");
+    flower.className="flowers";
+    flower.innerHTML="🌸";
+    flower.style.left=Math.random()*100+"vw";
+    document.body.appendChild(flower);
+    setTimeout(()=>flower.remove(),5000);
+},700);
+
 </script>
 
 </body>
