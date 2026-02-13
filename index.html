@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC ❤️ XYZ</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:350px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:10px;
+}
+
+p{
+    color:#555;
+    font-size:16px;
+}
+
+.heart{
+    font-size:50px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#eee;
+    margin-left:10px;
+}
+
+#message{
+    margin-top:15px;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>XYZ</h1>
+    <p>
+    From the day you entered my life, everything changed.  
+    You are my happiness, my peace, my favorite notification,  
+    and the best thing that ever happened to me.
+    </p>
+
+    <h3>Will you be my Valentine? 💖</h3>
+
+    <button id="yes" onclick="yesClick()">YES</button>
+    <button id="no" onclick="noClick()">NO</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+let noCount=0;
+
+function noClick(){
+    noCount++;
+    let msg=document.getElementById("message");
+
+    if(noCount==1){
+        msg.innerHTML="Are you sure? 🥺";
+    }
+    else if(noCount==2){
+        msg.innerHTML="Think once more... I really love you ❤️";
+    }
+    else if(noCount==3){
+        msg.innerHTML="Okay fine… I’ll give you all my chocolates 🍫";
+    }
+    else{
+        msg.innerHTML="You don’t really mean NO… right? 🥹";
+        document.getElementById("no").style.display="none";
+    }
+}
+
+function yesClick(){
+    document.body.innerHTML=`
+    <div style="height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffdde1,#ee9ca7);font-family:'Segoe UI';text-align:center;">
+        <div>
+            <h1 style="color:white;font-size:40px;">She Said YES ❤️</h1>
+            <h2 style="color:white;">ABC + XYZ Forever 💍</h2>
+            <p style="color:white;">I promise to love you every single day.</p>
+        </div>
+    </div>
+    `;
+}
+</script>
+
+</body>
+</html>
